@@ -347,7 +347,6 @@ export function ignoreCourse(subjectId) {
   state.subjects = state.subjects.filter((x) => x.id !== s.id)
 }
 export function unignoreCourse(name) { state.integrations.ignoredCourses = (state.integrations.ignoredCourses || []).filter((c) => c.name !== name) }
-// Ya no está en el SENA (ADSO): se quita la materia, sus clases y lo pendiente
 // Busca la materia por nombre sin modificar nada ("2. Elementos de Programación…" → Programación Orientada a Objetos)
 export function subjectByName(name) {
   const c = canon(name); if (!c) return null
@@ -363,17 +362,6 @@ export function cleanTitles() {
   const re = /\s+(est[aá] pendiente|pendiente|debe entregarse|is due)\s*$/i
   state.tasks.forEach((t) => { if (['aula', 'classroom'].includes(t.source) && re.test(t.title)) t.title = t.title.replace(re, '') })
   state.aula.forEach((a) => { if (re.test(a.title || '')) a.title = a.title.replace(re, '') })
-}
-export function dropSena() {
-  const ids = new Set(state.subjects.filter((s) => /\badso\b/i.test(s.name)).map((s) => s.id)) // solo ADSO: otros cursos del SENA sí se quedan
-  if (ids.size) {
-    removeTasks((t) => ids.has(t.subjectId) && t.status !== 'completada')
-    state.tasks.forEach((t) => { if (ids.has(t.subjectId)) t.subjectId = null })
-    state.events = (state.events || []).filter((e) => !ids.has(e.subjectId))
-    state.subjects = state.subjects.filter((s) => !ids.has(s.id))
-  }
-  const g = state.goals?.find((x) => x.id === 'g1')
-  if (g && /SENA/.test(g.description || '')) g.description = 'Ingeniería de Sistemas en la Universidad del Tolima.'
 }
 // Las que se pueden unir solas (mismo nombre con otra forma de escribirlo)
 export function tidySubjects() {

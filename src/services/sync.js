@@ -3,7 +3,7 @@
 import { state, ui, onPersist, resetToSeed } from '../store'
 import { getFirebase, idToken } from './firebase'
 import { UNI_STEPS } from './device'
-import { markVisit, applyAcademicChanges, dropSena, cleanTitles, linkHabitTasks, fixSubjects, fixUniRoutine, ensureAulaTasks, dedupeTasks, rebuildOrphanProjects } from '../store/actions'
+import { markVisit, applyAcademicChanges, cleanTitles, linkHabitTasks, fixSubjects, fixUniRoutine, ensureAulaTasks, dedupeTasks, rebuildOrphanProjects } from '../store/actions'
 import { syncGmail, syncAula, syncClassroom, syncGTasks, pushNewGTasks, gtAccounts, syncClickUp, pushClickUp } from './api'
 import { watch } from 'vue'
 import { initModoU } from '../engine/modoU'
@@ -113,7 +113,6 @@ export async function initSync() {
       if (started) return
       started = true; holdWrites = false
       markVisit()
-      dropSena()
       cleanTitles()
       fixSubjects()
       fixUniRoutine(UNI_STEPS)
