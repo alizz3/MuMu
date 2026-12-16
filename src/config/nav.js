@@ -15,6 +15,7 @@ export const NAV = [
   ] },
   { group: 'Estudio y trabajo', items: [
     { id: 'universidad', label: 'Estudios', icon: 'cap' },
+    { id: 'sena', label: 'Evidencias SENA', icon: 'check' },
     { id: 'correo', label: 'Correo', icon: 'mail' },
     { id: 'cerebro', label: 'Mi cerebro', icon: 'brain' },
     { id: 'experimentos', label: 'Experimentos', icon: 'flask' },

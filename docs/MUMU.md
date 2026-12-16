@@ -103,6 +103,14 @@ Todo lo que hace MuMu, sección por sección. Se actualiza cada vez que MuMu cam
   - Sabe cuándo llegas o sales de tu casa.
 - Se enlaza una vez en **Más → Alarmas → En tu celular**.
 
+## Evidencias SENA (Estudio y trabajo → Evidencias SENA)
+
+- Tablero con **todas las evidencias del tecnólogo** (evidencias, foros y cuestionarios), por **fase** y **competencia**.
+- Cada una con su estado: **calificada (A o D)**, **entregada sin calificar**, **pendiente (todavía abierta)**, **cerrada** o **borrador**. Toca un número de arriba para filtrar.
+- **Abiertas:** lista de lo que todavía puedes entregar, por fecha de cierre.
+- Al tocar una evidencia: código, competencia, fechas, archivo entregado, retroalimentación, notas, carpeta de Drive y botón **Abrir en Zajuna**.
+- Los datos no están en el código de MuMu: se leen de Zajuna con tu sesión, en tu PC, y se cargan con **Actualizar** (archivo `mumu_sena.json`). Quedan guardados en tu cuenta y se ven también en el celular.
+
 ## Búsqueda de empleo (Estudio y trabajo → Búsqueda de empleo)
 
 - Tablero con totales (encontradas, postuladas, activos, entrevistas, ofertas, rechazos, sin respuesta) y **Pendientes**.
@@ -175,4 +183,4 @@ Todo lo que hace MuMu, sección por sección. Se actualiza cada vez que MuMu cam
 - La app de Android se enlaza con un código que solo vive en tu celular.
 
 ---
-Última actualización: 19 de octubre de 2026.
+Última actualización: 15 de diciembre de 2026.

@@ -187,6 +187,7 @@ export function seed() {
     presence: null, // { home: true/false, at, via }: si estás en tu casa (ubicación o botón)
     usoCelular: null, // tiempo de pantalla que sube la app de Android
     jobs: { apps: [] }, // Empleo: vacantes y postulaciones (src/views/empleo.vue)
+    sena: null, // Evidencias SENA: se carga desde el archivo del PC (src/views/sena.vue)
     vehicles: emptyGarage(), // Garaje: vehículos, km, mantenimientos, documentos, gastos (src/modules/vehicles)
   }
 }
