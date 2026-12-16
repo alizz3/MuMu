@@ -15,13 +15,14 @@ import TaskRow from '../components/TaskRow.vue'
 import AulaStatus from '../components/AulaStatus.vue'
 import Profes from '../components/Profes.vue'
 import Aprendizaje from './aprendizaje.vue'
+import Sena from './sena.vue'
 import Contact from '../components/Contact.vue'
 import Links from '../components/Links.vue'
 import DriveBrowser from '../components/DriveBrowser.vue'
 import { semesterFolder, subjectFolder, driveAccount, linkSubjectFolders } from '../services/api'
 import { resumen, f1, tono, PASA } from '../engine/notas'
 
-const tab = ref('cursos')
+const tab = ref((state.settings.studyInst || 'todas') === 'SENA' ? 'evidencias' : 'cursos')
 const sel = ref(ui.openSubject || null)
 ui.openSubject = null
 // Estudios: filtra por institución (U. Tolima, SENA, Classroom, otras); se recuerda lo que elijas
@@ -39,8 +40,11 @@ const aula = computed(() => [...state.aula].sort((a, b) => (a.firstSeen < b.firs
 const subjOf = (id) => state.subjects.find((s) => s.id === id)
 // Nueva sesión de la materia (ej. una clase virtual de hoy), con la materia ya elegida
 const addSession = (sid) => { ui.modal = { type: 'session', prefill: { subjectId: sid, date: dayKey(), mode: 'Virtual' } }; state.settings.sesOpen = { ...(state.settings.sesOpen || {}), [sid]: true } }
-const TABS = [['cursos', 'Materias', 'cap'], ['tareas', 'Tareas', 'check'], ['online', 'Cursos online', 'book'], ['profes', 'Profes', 'users'], ['aula', 'Tu Aula · Classroom', 'globe']]
-const INSTS = computed(() => [['todas', 'Todo'], ['UT', 'U. Tolima'], ['SENA', 'SENA'], ['Classroom', 'Classroom'], ['Otra', 'Otros']].filter(([v]) => v === 'todas' || v === 'UT' || state.subjects.some((x) => x.institution === v)))
+const BASE_TABS = [['cursos', 'Materias', 'cap'], ['tareas', 'Tareas', 'check'], ['online', 'Cursos online', 'book'], ['profes', 'Profes', 'users'], ['aula', 'Tu Aula · Classroom', 'globe']]
+// En SENA la primera pestaña es el tablero de evidencias (antes era una sección aparte)
+const TABS = computed(() => (inst.value === 'SENA' ? [['evidencias', 'Evidencias', 'check'], ...BASE_TABS] : BASE_TABS))
+watch(inst, (v) => { if (v === 'SENA') { tab.value = 'evidencias'; sel.value = null } else if (tab.value === 'evidencias') tab.value = 'cursos' })
+const INSTS = computed(() => [['todas', 'Todo'], ['UT', 'U. Tolima'], ['SENA', 'SENA'], ['Classroom', 'Classroom'], ['Otra', 'Otros']].filter(([v]) => v === 'todas' || v === 'UT' || v === 'SENA' || state.subjects.some((x) => x.institution === v)))
 // Tareas de la U agrupadas por materia, plegables como en Tareas
 const uFold = computed(() => (state.settings.uniFolded ||= {}))
 // Agrupar por materia o por fecha (como en Tareas); se recuerda lo que elijas
@@ -154,6 +158,8 @@ const selS = computed(() => subjects.value.find((s) => s.id === sel.value))
           <button v-if="a.type !== 'forum'" class="btn sm lav" @click="A.openAulaTask(a.id)"><Icon name="plus" :size="14" />Tarea</button></div></div>
       <button class="btn ghost" @click="sel = null"><Icon name="back" :size="16" />Todas las materias</button>
     </template>
+
+    <Sena v-else-if="tab === 'evidencias'" />
 
     <template v-else-if="tab === 'cursos'">
       <ListBar :count="subjects.length" one="materia" >

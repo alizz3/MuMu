@@ -47,6 +47,7 @@ Todo lo que hace MuMu, sección por sección. Se actualiza cada vez que MuMu cam
 ## Estudios (antes Universidad)
 
 - Arriba eliges qué ver: **Todo, U. Tolima, SENA, Classroom u Otros**; el filtro aplica a materias y tareas.
+- En **SENA** la primera pestaña es **Evidencias**: el tablero de evidencias del tecnólogo (ver abajo).
 - Pestaña **Cursos online** con tus cursos de Platzi y otros (antes estaba en Más).
 
 - **Tareas de la U** agrupadas por **materia** o por **fecha** (lo que vence primero).
@@ -103,7 +104,7 @@ Todo lo que hace MuMu, sección por sección. Se actualiza cada vez que MuMu cam
   - Sabe cuándo llegas o sales de tu casa.
 - Se enlaza una vez en **Más → Alarmas → En tu celular**.
 
-## Evidencias SENA (Estudio y trabajo → Evidencias SENA)
+## Evidencias SENA (Estudios → SENA → Evidencias)
 
 - Tablero con **todas las evidencias del tecnólogo** (evidencias, foros y cuestionarios), por **fase** y **competencia**.
 - Cada una con su estado: **calificada (A o D)**, **entregada sin calificar**, **pendiente (todavía abierta)**, **cerrada** o **borrador**. Toca un número de arriba para filtrar.
@@ -183,4 +184,4 @@ Todo lo que hace MuMu, sección por sección. Se actualiza cada vez que MuMu cam
 - La app de Android se enlaza con un código que solo vive en tu celular.
 
 ---
-Última actualización: 15 de diciembre de 2026.
+Última actualización: 16 de diciembre de 2026.

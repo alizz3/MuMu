@@ -47,6 +47,8 @@ onMounted(() => {
   const fromUrl = () => {
     // Las direcciones viejas con # (…/#/ajustes) siguen funcionando
     const m = (location.hash.match(/^#\/([\w-]+)(?:\/([\w-]+))?/) || location.pathname.match(/^\/([\w-]+)(?:\/([\w-]+))?\/?$/))
+    // Evidencias SENA ahora vive dentro de Estudios → SENA (la dirección vieja /sena sigue sirviendo)
+    if (m && m[1] === 'sena') { state.settings.studyInst = 'SENA'; m[1] = 'universidad' }
     const r = m && views[`./views/${m[1]}.vue`] ? m[1] : 'home'
     const id = m && r !== 'home' ? m[2] || '' : ''
     if (r !== ui.route || id !== (ui.params.id || '')) { ui.route = r; ui.params = id ? { id } : {} }
