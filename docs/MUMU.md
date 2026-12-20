@@ -172,6 +172,13 @@ Todo lo que hace MuMu, sección por sección. Se actualiza cada vez que MuMu cam
 - **Notificaciones:** agrupadas por día como Facebook, se borran deslizando o con la ✕, "borrar todas", y al tocarlas te llevan justo a lo que dicen.
 - **Casa de la vaquita:** dormitorio, cocina, patio, baño y estudio; ropa y juguetes para la vaquita, Leo y Negra, y cuidarlos (darle de comer te lleva a la cocina, bañarla al baño…). Las recompensas se dan una sola vez.
 
+## Claude conectado (conector MCP)
+
+- MuMu se puede conectar a **Claude** como conector, igual que Google Drive: desde claude.ai, la app de Claude en el celular o Claude Code le puedes decir "anótame…", "¿qué tengo hoy?" o "ya hice ejercicio" y lo hace en MuMu, **sin abrir la app y con el computador apagado**.
+- Puede: ver el resumen del día, listar, crear y actualizar tareas (completarlas, cambiar fecha u hora, agregar o marcar subtareas), ver proyectos con su avance, materias y hábitos, y marcar hábitos.
+- No puede: leer correo, finanzas ni llaves guardadas, ni borrar nada. Las tareas que crea quedan con origen "claude" y aparecen al instante en la app abierta.
+- Se conecta entrando con tu cuenta de Google (solo tus cuentas permitidas). Las tareas completadas desde Claude no dan monedas a la vaquita.
+
 ## Privacidad y seguridad
 
 - Ninguna contraseña ni credencial está en el código ni en el navegador; los tokens de Google y Tu Aula viven cifrados en el servidor.
@@ -184,4 +191,4 @@ Todo lo que hace MuMu, sección por sección. Se actualiza cada vez que MuMu cam
 - La app de Android se enlaza con un código que solo vive en tu celular.
 
 ---
-Última actualización: 16 de diciembre de 2026.
+Última actualización: 20 de diciembre de 2026.

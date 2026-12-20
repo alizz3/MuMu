@@ -21,12 +21,15 @@ import financeSummary from './_routes/finance/summary.js'
 import * as device from './_routes/device.js'
 import backup from './_routes/backup.js'
 import vfiles from './_routes/vfiles.js'
+import mcp from './_routes/mcp.js'
+import * as oauth from './_routes/oauth/index.js'
 
 const ROUTES = {
   health, me, assistant, backup, vfiles,
   'google/start': googleStart, 'google/callback': googleCallback, 'google/accounts': googleAccounts,
   'gmail/inbox': gmailInbox, 'gmail/action': gmailAction, 'calendar/events': calendarEvents, 'classroom/coursework': classroomCoursework,
   'aula/connect': aulaConnect, 'aula/sync': aulaSync, 'aula/status': aulaStatus, 'cron/sync': cronSync, 'cron/aula': cronSync, 'finance/summary': financeSummary, 'gtasks/sync': gtasksSync, 'clickup/sync': clickupSync, 'drive/list': driveList,
+  mcp, 'oauth/meta': oauth.meta, 'oauth/register': oauth.register, 'oauth/authorize': oauth.authorize, 'oauth/token': oauth.token,
   'device/link': device.link, 'device/plan': device.plan, 'device/uso': device.uso, 'device/casa': device.casa,
 }
 

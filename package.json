@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "vite build",
     "build:preview": "vite build --mode preview",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test tests/mcp.test.mjs"
   },
   "author": "",
   "license": "ISC",
