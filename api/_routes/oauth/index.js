@@ -74,11 +74,18 @@ import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstati
 const D = ${datos};
 const auth = getAuth(initializeApp(D.fb));
 const b = document.getElementById("ir"), m = document.getElementById("msg");
+/* Si ya tienes MuMu abierto con tu sesión en este navegador (mismo sitio), se usa esa: no hace falta
+   la ventana de Google, que algunos navegadores bloquean en esta página. */
+await auth.authStateReady();
+if (auth.currentUser) b.textContent = "Permitir como " + (auth.currentUser.email || "tu cuenta");
 b.onclick = async () => {
   b.disabled = true; m.hidden = true;
   try {
-    const r = await signInWithPopup(auth, new GoogleAuthProvider());
-    const x = await fetch(location.pathname, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...D.p, idToken: await r.user.getIdToken() }) });
+    const u = auth.currentUser || (await signInWithPopup(auth, new GoogleAuthProvider()).catch((e) => {
+      if (String(e && e.code).includes("popup")) throw new Error("El navegador bloqueó la ventana de Google. Abre MuMu en otra pestaña, entra con Google, vuelve aquí y recarga la página.");
+      throw e;
+    })).user;
+    const x = await fetch(location.pathname, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...D.p, idToken: await u.getIdToken() }) });
     const j = await x.json();
     if (!x.ok) throw new Error(j.error_description || j.error || "No se pudo autorizar");
     location.href = j.ir;
