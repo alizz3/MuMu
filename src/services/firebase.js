@@ -5,7 +5,9 @@ let cached = null
 
 export const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  // En el sitio publicado, Google responde por este mismo dominio (Vercel reenvía /__/auth a Firebase):
+  // así entrar con redirección funciona aunque el navegador bloquee ventanas emergentes.
+  authDomain: typeof location !== 'undefined' && location.hostname.endsWith('.vercel.app') ? location.host : import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
   projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 }
@@ -28,7 +30,12 @@ export async function signIn() {
   if (!fb) throw new Error('Firebase no está configurado (mira el README).')
   const provider = new fb.authMod.GoogleAuthProvider()
   provider.setCustomParameters({ prompt: 'select_account' })
-  return fb.authMod.signInWithPopup(fb.auth, provider)
+  try { return await fb.authMod.signInWithPopup(fb.auth, provider) }
+  catch (e) {
+    // Ventana bloqueada: entrar en la misma pestaña (Google vuelve aquí y la sesión se restaura sola)
+    if (e?.code === 'auth/popup-blocked' || e?.code === 'auth/operation-not-supported-in-this-environment') return fb.authMod.signInWithRedirect(fb.auth, provider)
+    throw e
+  }
 }
 export async function signOut() { const fb = await getFirebase(); if (fb) await fb.authMod.signOut(fb.auth) }
 export async function idToken() { const fb = await getFirebase(); return fb?.auth.currentUser ? fb.auth.currentUser.getIdToken() : null }

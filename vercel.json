@@ -55,6 +55,14 @@
   ],
   "rewrites": [
     {
+      "source": "/__/auth/:path*",
+      "destination": "https://mumu-95ef4.firebaseapp.com/__/auth/:path*"
+    },
+    {
+      "source": "/__/firebase/:path*",
+      "destination": "https://mumu-95ef4.firebaseapp.com/__/firebase/:path*"
+    },
+    {
       "source": "/.well-known/oauth-protected-resource/:ruta*",
       "destination": "/api/router?path=oauth/meta&tipo=recurso"
     },

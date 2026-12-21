@@ -70,8 +70,9 @@ ${error ? `<p class="err">${esc(error)}</p>` : `<p>${esc(nombre)} podrá, desde 
 <button id="ir">Entrar con Google y permitir</button><p id="msg" class="err" hidden></p>`}
 </main>${error ? '' : `<script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 const D = ${datos};
+if (location.hostname.endsWith(".vercel.app")) D.fb.authDomain = location.host; // Google responde por este dominio
 const auth = getAuth(initializeApp(D.fb));
 const b = document.getElementById("ir"), m = document.getElementById("msg");
 /* Si ya tienes MuMu abierto con tu sesión en este navegador (mismo sitio), se usa esa: no hace falta
@@ -82,7 +83,7 @@ b.onclick = async () => {
   b.disabled = true; m.hidden = true;
   try {
     const u = auth.currentUser || (await signInWithPopup(auth, new GoogleAuthProvider()).catch((e) => {
-      if (String(e && e.code).includes("popup")) throw new Error("El navegador bloqueó la ventana de Google. Abre MuMu en otra pestaña, entra con Google, vuelve aquí y recarga la página.");
+      if (String(e && e.code).includes("popup")) { signInWithRedirect(auth, new GoogleAuthProvider()); throw new Error("Abriendo Google en esta pestaña…"); }
       throw e;
     })).user;
     const x = await fetch(location.pathname, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...D.p, idToken: await u.getIdToken() }) });
